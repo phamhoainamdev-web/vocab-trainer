@@ -3,6 +3,11 @@ const form=document.querySelector("form");
 const wordInput=document.querySelector("#word");
 const meaningInput=document.querySelector("#meaning");
 const ul = document.querySelector("#word-list");
+const flashcard=document.querySelector("#flashcard");
+let indexFlashcard = 0;
+let isFront = true;
+const nextWord=document.querySelector("#next-word");
+let message=document.querySelector("#message");
 
 form.addEventListener("submit", function (event) {
     event.preventDefault();
@@ -11,6 +16,7 @@ form.addEventListener("submit", function (event) {
     };
     words.push(newWord);
     renderList();
+    renderFlashcard();
     wordInput.value=""
     meaningInput.value=""
 });
@@ -31,6 +37,36 @@ ul.addEventListener("click", function (event) {
     if (event.target.tagName === "BUTTON") {
         const index=Number(event.target.closest("li").dataset.index)
         words.splice(index, 1)
+        indexFlashcard -= 1
         renderList()
     }
+});
+function renderFlashcard() {
+    if (words.length == 0) {
+        flashcard.textContent=("Hãy thêm từ đầu tiên")
+    }
+    else {
+        if (isFront){
+            flashcard.textContent=`${words[indexFlashcard].word}`
+        }
+        else {
+             flashcard.textContent=`${words[indexFlashcard].meaning}`
+        }
+    }
+    if (indexFlashcard!=words.length-1) {
+        message.textContent=""
+    }
+}
+;
+flashcard.addEventListener("click", function (event) {
+    isFront = !isFront;
+    renderFlashcard();
+});
+nextWord.addEventListener("click", function(event) {
+    if (indexFlashcard==words.length-1) {
+        message.textContent="Bạn đã học xong tất cả các từ"}
+    else {
+        indexFlashcard += 1;}
+    isFront = true;
+    renderFlashcard();
 });
