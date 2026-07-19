@@ -35,10 +35,19 @@ function renderList() {
 }
 ul.addEventListener("click", function (event) {
     if (event.target.tagName === "BUTTON") {
-        const index=Number(event.target.closest("li").dataset.index)
-        words.splice(index, 1)
-        indexFlashcard -= 1
+        const deleteIndex=Number(event.target.closest("li").dataset.index)
+        if (deleteIndex < indexFlashcard ){
+            indexFlashcard -= 1
+        }
+        else if (deleteIndex === indexFlashcard) {
+            if (deleteIndex === words.length-1){
+                indexFlashcard -= 1
+            }
+        }
+        indexFlashcard = Math.max(0, indexFlashcard);
+        words.splice(deleteIndex, 1)
         renderList()
+        renderFlashcard()
     }
 });
 function renderFlashcard() {
