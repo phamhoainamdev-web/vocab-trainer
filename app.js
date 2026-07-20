@@ -8,7 +8,7 @@ let indexFlashcard = 0;
 let isFront = true;
 const nextWord = document.querySelector("#next-word");
 let message = document.querySelector("#message");
-
+const alertEmptyWord = document.querySelector("#alertEmptyWord")
 function renderList() {    
     while(ul.firstChild) {ul.removeChild(ul.firstChild)}
     for (let i = 0; i < words.length; i++) {
@@ -73,10 +73,15 @@ nextWord.addEventListener("click", function(event) {
 
 form.addEventListener("submit", function (event) {
     event.preventDefault();
-    const newWord = {word: wordInput.value,
-        meaning: meaningInput.value
+    const newWord = {word: wordInput.value.trim(),
+        meaning: meaningInput.value.trim()
     };
+    if (newWord.word === "" || newWord.meaning === "") {
+        alertEmptyWord.textContent = "Vui lòng nhập đầy đủ"
+        return
+    }
     words.push(newWord);
+    alertEmptyWord.textContent = "";
     renderList();
     renderFlashcard();
     wordInput.value = "";
