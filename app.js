@@ -9,6 +9,9 @@ let isFront = true;
 const nextWord = document.querySelector("#next-word");
 let message = document.querySelector("#message");
 const alertEmptyWord = document.querySelector("#alertEmptyWord")
+let resultInfor = document.querySelector("#resultInfor")
+const searchWordButton = document.querySelector("#search-word")
+
 function renderList() {    
     while(ul.firstChild) {ul.removeChild(ul.firstChild)}
     for (let i = 0; i < words.length; i++) {
@@ -87,3 +90,37 @@ form.addEventListener("submit", function (event) {
     wordInput.value = "";
     meaningInput.value = "";
 });
+
+searchWordButton.addEventListener("click", function(event) {
+    const word = wordInput.value.trim();
+    if (word) {
+        handleSearch(word);
+    }
+});
+async function getWord(word) {
+    try {
+        let response = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${word}`)
+        if (response.ok) {
+            let result = await response.json()
+            return result
+        }
+        else {
+            throw new Error("Không tìm thấy từ") 
+        }
+    }
+    catch (err){
+        console.log(err)
+        throw err
+    }
+}
+async function handleSearch(word) {
+    resultInfor.textContent = "Loading..."
+    try {
+        let resultInformation = await getWord(word)
+        console.log(resultInfor);
+        resultInfor.textContent = resultInformation[0].meanings[0].definitions[0].definition
+        console.log(resultInformation[0].meanings[0].definitions[0].definition)       
+    }
+    catch (err)
+            {resultInfor.textContent = `Error: ${err.message}`}
+}
